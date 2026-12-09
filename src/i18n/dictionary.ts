@@ -114,6 +114,7 @@ const id = {
     aria: "Chat WhatsApp NB Projects",
   },
   footer: { nav: "Footer" },
+  backToTop: "Kembali ke atas",
 };
 
 export type Dict = typeof id;
@@ -227,6 +228,7 @@ const en: Dict = {
     aria: "Chat with NB Projects on WhatsApp",
   },
   footer: { nav: "Footer" },
+  backToTop: "Back to top",
 };
 
 export const dictionaries: Record<Lang, Dict> = { id, en };

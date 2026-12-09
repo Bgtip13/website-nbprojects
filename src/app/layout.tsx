@@ -5,6 +5,9 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { SkipLink } from "@/components/SkipLink";
+import { Splash } from "@/components/motion/Splash";
+import { RouteProgress } from "@/components/motion/RouteProgress";
+import { BackToTop } from "@/components/motion/BackToTop";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
 import { site } from "@/data/site";
 
@@ -35,10 +38,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="id" className={inter.variable}>
       <body>
         <LanguageProvider>
+          <Splash />
+          <RouteProgress />
           <SkipLink />
           <Navbar />
           <main id="main">{children}</main>
           <Footer />
+          <BackToTop />
           <WhatsAppButton />
         </LanguageProvider>
       </body>

@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { dictionaries, type Dict, type Lang, type Localized } from "./dictionary";
 
 const STORAGE_KEY = "nb-lang";
@@ -25,8 +25,16 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     } catch {}
   }, []);
 
+  const mounted = useRef(false);
   useEffect(() => {
     document.documentElement.lang = lang;
+    if (!mounted.current) { mounted.current = true; return; }
+    // Animasi halus saat bahasa diganti (tanpa me-reset isi form)
+    const main = document.getElementById("main");
+    if (!main) return;
+    main.classList.remove("lang-swap");
+    void main.offsetWidth;
+    main.classList.add("lang-swap");
   }, [lang]);
 
   const setLang = useCallback((l: Lang) => {
