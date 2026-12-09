@@ -10,7 +10,7 @@ export const site = {
   headline: "Building Better Businesses Through Technology & Strategy.",
   description:
     "NB Projects adalah partner teknologi dan konsultasi bisnis: custom software development, business consulting, dan transformasi digital untuk UMKM dan perusahaan.",
-  logo: "/images/logo.svg",
+  logo: "/images/logo.png",
   contact: {
     /** Format internasional tanpa "+" dan tanpa 0 di depan. 0856... => 62856... */
     whatsapp: "6285643250908",
@@ -24,11 +24,11 @@ export const site = {
   address: "",
 };
 
+/** Label menu diambil dari kamus (src/i18n/dictionary.ts -> nav). */
 export const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/services", label: "Services" },
-  { href: "/applications", label: "Applications" },
-  { href: "/portfolio", label: "Portfolio" },
-  { href: "/contact", label: "Contact" },
-];
+  { href: "/", key: "home" },
+  { href: "/about", key: "about" },
+  { href: "/services", key: "services" },
+  { href: "/applications", key: "applications" },
+  { href: "/contact", key: "contact" },
+] as const;

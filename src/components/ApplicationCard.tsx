@@ -1,31 +1,39 @@
+"use client";
+
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
-import type { Application, AppStatus } from "@/data/applications";
+import { Eye } from "lucide-react";
+import type { Application } from "@/data/applications";
+import { useLang } from "@/i18n/LanguageProvider";
 
-const status: Record<AppStatus, { label: string; cls: string; button: string }> = {
-  active: { label: "Active", cls: "border-green-800 bg-green-900/20 text-green-400", button: "Open Application" },
-  development: { label: "Development", cls: "border-amber-800 bg-amber-900/20 text-amber-400", button: "Dalam Pengembangan" },
-  "coming-soon": { label: "Coming Soon", cls: "border-line text-muted", button: "Segera Hadir" },
-};
-
-export function ApplicationCard({ app }: { app: Application }) {
-  const s = status[app.status];
+export function OnlineBadge({ label }: { label: string }) {
   return (
-    <article className="card flex flex-col gap-4">
+    <span className="badge inline-flex items-center gap-1.5 border-green-800 bg-green-900/20 text-green-400">
+      <span className="h-1.5 w-1.5 rounded-full bg-green-400" aria-hidden="true" />
+      {label}
+    </span>
+  );
+}
+
+export function ApplicationCard({ app, onOpen }: { app: Application; onOpen: (app: Application) => void }) {
+  const { t, l } = useLang();
+  return (
+    <article className="card relative flex flex-col gap-4">
       <div className="flex items-center gap-4">
-        <Image src={app.logo} alt={`Logo ${app.name}`} width={48} height={48} className="rounded-xl border border-line bg-surface" />
+        <Image src={app.logo} alt={`Logo ${app.name}`} width={56} height={56} className="rounded-[14px]" />
         <div>
           <h3 className="text-lg font-semibold leading-tight">{app.name}</h3>
-          <span className={`badge mt-1 ${s.cls}`}>{s.label}</span>
+          <div className="mt-1 flex flex-wrap items-center gap-2">
+            <OnlineBadge label={t.apps.online} />
+            <span className="text-xs text-muted">{l(app.category)}</span>
+          </div>
         </div>
       </div>
-      <p className="text-sm text-muted">{app.description}</p>
-      <p className="text-xs text-muted/80">{app.category}</p>
-      {app.status === "active" ? (
-        <a href={app.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-auto self-start">{s.button} <ArrowUpRight className="h-4 w-4" /></a>
-      ) : (
-        <button type="button" disabled aria-disabled="true" className="btn mt-auto self-start disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:border-line">{s.button}</button>
-      )}
+      <p className="text-sm text-muted">{l(app.description)}</p>
+      {/* Tombol menutupi seluruh kartu (after:inset-0) agar kartu bisa diklik di mana saja. */}
+      <button type="button" onClick={() => onOpen(app)} aria-haspopup="dialog"
+        className="btn btn-primary mt-auto self-start after:absolute after:inset-0 after:rounded-2xl after:content-['']">
+        <Eye className="h-4 w-4" /> {t.apps.preview}
+      </button>
     </article>
   );
 }

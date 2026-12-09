@@ -27,3 +27,11 @@ Belum ada: gambar Open Graph (tambahkan `src/app/opengraph-image.png` 1200x630),
 - Status aplikasi: `active` (tombol buka), `development` dan `coming-soon` (tombol nonaktif, tidak ke URL).
 - Tanpa database, tanpa admin, tanpa backend. Formulir kontak memakai WhatsApp click-to-chat.
 - Domain: nbprojectslab.my.id (di-set di `site.url`).
+
+## Pembaruan
+
+- **Dua bahasa (ID/EN)**: semua teks ada di `src/i18n/dictionary.ts`. Pilihan bahasa di navbar, tersimpan di browser (default: Indonesia).
+- **Logo & favicon**: `public/images/logo.png`, `src/app/icon.png`, `src/app/apple-icon.png`.
+- **Aplikasi**: data di `src/data/applications.ts`, logo di `public/images/applications/`. Kartu aplikasi membuka pop-up preview (Web/Mobile), tidak menuju link aplikasi.
+- **Screenshot preview**: ganti file placeholder di `public/images/screenshots/<slug>/` (`web-1..3`, `mobile-1..3`). Jika memakai .png/.jpg, sesuaikan ekstensi di fungsi `shots()` pada `src/data/applications.ts`.
+- **Portfolio** dihapus.

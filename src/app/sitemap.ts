@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { site } from "@/data/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "/about", "/services", "/applications", "/portfolio", "/contact"].map((p) => ({
+  return ["", "/about", "/services", "/applications", "/contact"].map((p) => ({
     url: `${site.url}${p}`,
     lastModified: new Date(),
     changeFrequency: "monthly",

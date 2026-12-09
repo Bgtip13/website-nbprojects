@@ -1,19 +1,12 @@
 import type { Metadata } from "next";
-import { PageHeader, Section } from "@/components/Section";
-import { ApplicationCatalog } from "@/components/ApplicationCatalog";
-import { applications } from "@/data/applications";
+import { ApplicationsContent } from "@/components/pages/ApplicationsContent";
 
 export const metadata: Metadata = {
   title: "Applications",
-  description: "Application Center NB Projects: koleksi aplikasi bisnis buatan NB Projects.",
+  description: "Aplikasi NB Projects: HaRDcore, NBerp, KasirFlex, kasUMKM, OtoFlow, dan KasRT. / Live applications built by NB Projects.",
   alternates: { canonical: "/applications" },
 };
 
 export default function ApplicationsPage() {
-  return (
-    <>
-      <PageHeader eyebrow="Applications" title="Application Center" description="Koleksi aplikasi buatan NB Projects. Pilih aplikasi untuk membukanya." />
-      <Section><ApplicationCatalog apps={applications} /></Section>
-    </>
-  );
+  return <ApplicationsContent />;
 }
